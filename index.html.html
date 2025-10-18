@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>토스트팜 – 한기대 앞 가성비 최고의 토스트 & 커피</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        :root {
+            --primary-color: #ff6f61;
+            --secondary-color: #4a4a4a;
+            --background-color: #f9f9f9;
+            --font-color: #333;
+            --white-color: #ffffff;
+            --border-color: #eee;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--font-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .logo span {
+            font-size: 0.8em;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1550507992-eb63ffee0847?q=80&w=2072') no-repeat center center/cover;
+            color: var(--white-color);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .hero .btn {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .hero .btn:hover {
+            background-color: #e65c50;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .section-title p {
+            color: #777;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--white-color);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text .intro {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .about-text h3 {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .about-text ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .about-text ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .about-text ul li::before {
+            content: '✓';
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Promotion Section */
+        #promotion {
+            background-color: #fff8f7;
+        }
+        
+        .promo-box {
+            background-color: var(--white-color);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px dashed var(--primary-color);
+        }
+        
+        .promo-box h2 {
+            font-size: 2em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .promo-box p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        
+        .promo-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .promo-option {
+            background-color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        
+        .promo-option .price-tag {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .promo-option .description {
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-category {
+            background-color: var(--white-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .menu-category h3 {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .menu-item .name {
+            font-weight: 500;
+        }
+        
+        .menu-item .price {
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+        
+        /* Info Section */
+        #info {
+            background-color: var(--white-color);
+        }
+        .info-box {
+            text-align: center;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .info-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        .info-box p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .final-quote {
+            font-size: 1.3em;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-top: 30px;
+            font-style: italic;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: #ccc;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        footer p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                margin-top: 40px;
+            }
+            nav ul {
+                display: none; /* Mobile menu can be added here */
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">토스트팜 <span>toast & coffee</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">홈</a></li>
+                    <li><a href="#about">소개</a></li>
+                    <li><a href="#promotion">세트 메뉴</a></li>
+                    <li><a href="#menu">전체 메뉴</a></li>
+                    <li><a href="#info">운영 안내</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1><span class="highlight">한기대</span> 학우 여러분의 든든한 휴식 공간</h1>
+            <p>"맛있고 따뜻한 한 끼, 부담 없는 한 잔" 토스트팜에서 만나보세요.</p>
+            <a href="#about" class="btn">토스트팜 더 알아보기</a>
+        </div>
+    </section>
+    
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>한기대 앞, 가성비 최고의 휴식 공간</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="intro">
+                        안녕하세요. 한기대 정문 근처에 위치한 토스트팜(toast & coffee)입니다.
+                        저희는 한기대 학생분들에게 정성 가득한 맛과 합리적인 가격을 전하고 있습니다.
+                    </p>
+                    
+                    <h3>👍 이런 분들께 추천해요!</h3>
+                    <ul>
+                        <li>공강 시간에 간단히 한 끼 해결하고 싶은 분</li>
+                        <li>수업 전후 커피 한 잔의 여유를 즐기고 싶은 분</li>
+                        <li>가격 부담 없이 친구와 편히 쉴 공간을 찾는 분</li>
+                    </ul>
+                    
+                    <h3>⭐ 추천 메뉴</h3>
+                    <ul>
+                        <li><strong>햄치즈토스트:</strong> 고소한 치즈와 햄, 신선한 야채가 어우러진 인기 No.1 메뉴</li>
+                        <li><strong>베이컨토스트:</strong> 짭짤한 베이컨의 풍미와 바삭한 식감의 조화</li>
+                        <li><strong>커피 (아메리카노/라떼):</strong> 토스트와 함께하면 든든함이 두 배!</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1606787366850-de6330128214?q=80&w=2070" alt="신선한 재료 이미지">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="promotion">
+        <div class="container">
+            <div class="promo-box">
+                <h2>⭐ 지갑 걱정 끝! 든든한 토스트 세트 ⭐</h2>
+                <p>모든 토스트에 음료를 파격적인 할인가로 추가해 드립니다.</p>
+                <div class="promo-options">
+                    <div class="promo-option">
+                        <div class="price-tag">+ 1,500원</div>
+                        <div class="description">콜라, 제로콜라, 스프라이트, 환타, 암바사</div>
+                    </div>
+                    <div class="promo-option">
+                        <div class="price-tag">+ 2,000원</div>
+                        <div class="description">아메리카노 (HOT/ICE)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>토스트팜 전체 메뉴</h2>
+                <p>매일 아침 신선한 재료로 정성을 다해 만듭니다.</p>
+            </div>
+            <div class="menu-grid">
+                
+                <div class="menu-category"><h3>🥪 토스트</h3><div class="menu-item"><span class="name">햄치즈야채</span><span class="price">3,000원</span></div><div class="menu-item"><span class="name">길거리</span><span class="price">3,000원</span></div><div class="menu-item"><span class="name">베이컨</span><span class="price">3,500원</span></div><div class="menu-item"><span class="name">새우</span><span class="price">4,500원</span></div><div class="menu-item"><span class="name">불고기</span><span class="price">4,500원</span></div></div>
+                <div class="menu-category"><h3>☕️ 커피</h3><div class="menu-item"><span class="name">아메리카노 (H/I)</span><span class="price">2,500원</span></div><div class="menu-item"><span class="name">카페라떼 (H/I)</span><span class="price">3,000원</span></div><div class="menu-item"><span class="name">바닐라라떼 (H/I)</span><span class="price">3,500원</span></div><div class="menu-item"><span class="name">카라멜마끼아또 (H/I)</span><span class="price">3,500원</span></div><div class="menu-item"><span class="name">아샷추</span><span class="price">3,000원</span></div></div>
+                <div class="menu-category"><h3>🥤 논커피</h3><div class="menu-item"><span class="name">초코라떼 (HOT)</span><span class="price">3,500원</span></div><div class="menu-item"><span class="name">딸기라떼</span><span class="price">4,300원</span></div><div class="menu-item"><span class="name">아이스티</span><span class="price">2,500원</span></div></div>
+                <div class="menu-category"><h3>🍹 에이드</h3><div class="menu-item"><span class="name">레몬</span><span class="price">3,500원</span></div><div class="menu-item"><span class="name">자몽</span><span class="price">3,500원</span></div><div class="menu-item"><span class="name">청포도</span><span class="price">3,500원</span></div><div class="menu-item"><span class="name">한라봉</span><span class="price">3,500원</span></div><div class="menu-item"><span class="name">복숭아자두</span><span class="price">3,500원</span></div></div>
+                <div class="menu-category"><h3>🍓 스무디</h3><div class="menu-item"><span class="name">딸기</span><span class="price">3,800원</span></div><div class="menu-item"><span class="name">블루베리</span><span class="price">3,800원</span></div><div class="menu-item"><span class="name">키위</span><span class="price">3,800원</span></div></div>
+                <div class="menu-category"><h3>🌿 차(TEA)</h3><div class="menu-item"><span class="name">캐모마일</span><span class="price">3,000원</span></div><div class="menu-item"><span class="name">페퍼민트</span><span class="price">3,000원</span></div><div class="menu-item"><span class="name">얼그레이</span><span class="price">3,000원</span></div><div class="menu-item"><span class="name">로즈마리</span><span class="price">3,000원</span></div></div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="info">
+        <div class="container">
+            <div class="info-box">
+                <h3>토스트팜 운영 안내</h3>
+                <p><strong>영업시간:</strong> 평일 10:00 ~ 18:00</p>
+                <p><strong>위치:</strong> 한기대 정문 도보 3분 거리</p>
+                <p class="final-quote">
+                    “공강 시간, 토스트팜에서 맛있는 휴식하세요.”
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 토스트팜 (toast & coffee). All Rights Reserved.</p>
+            <p>한기대 신입생, 재학생, 졸업생, 대학원생 모두 환영합니다!</p>
+        </div>
+    </footer>
+
+</body>
+</html>
